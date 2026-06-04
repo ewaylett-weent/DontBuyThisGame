@@ -1,4 +1,6 @@
-[gd_scene format=3 uid="uid://dtjbjf7naumkk"]
+[gd_scene load_steps=2 format=3 uid="uid://dtjbjf7naumkk"]
+
+[ext_resource type="Script" uid="uid://sg48kl5abnnw" path="res://main_menu.gd" id="1_06t4h"]
 
 [node name="Control" type="Control"]
 layout_mode = 3
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_06t4h")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -64,3 +67,37 @@ text = "
 Quit
 
 "
+
+[node name="MarginContainer4" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Previous" type="RichTextLabel" parent="VBoxContainer/MarginContainer4"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 25
+text = "Previous Time:
+0.00"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="MarginContainer5" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Total" type="RichTextLabel" parent="VBoxContainer/MarginContainer5"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 25
+text = "Total Time:
+1.33
+"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/MarginContainer3/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/MarginContainer2/Quit" to="." method="_on_quit_pressed"]
