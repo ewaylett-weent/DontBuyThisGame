@@ -1,4 +1,9 @@
 extends Node
 
-var total_time = 0.0
-var previous_time = 0.0
+var times: Dictionary
+
+func _ready() -> void:
+	times = Save.load_data().duplicate()
+	
+func _exit_tree() -> void:
+	Save.save_data(times)

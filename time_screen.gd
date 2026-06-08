@@ -15,6 +15,6 @@ func _process(delta: float) -> void:
 
 
 func _on_quit_button_pressed() -> void:
-	Global.previous_time = time_elapsed
-	Global.total_time += time_elapsed
+	Global.times["previous"] = time_elapsed
+	Global.times["total"] += time_elapsed
 	get_tree().change_scene_to_file("res://main_menu.tscn")
