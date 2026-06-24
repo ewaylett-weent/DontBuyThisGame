@@ -1,9 +1,9 @@
 extends Node
 
-var times: Dictionary
+var stats: Dictionary
 
 func _ready() -> void:
-	times = Save.load_data().duplicate()
+	stats = Save.load_data().duplicate()
 	
 func _exit_tree() -> void:
-	Save.save_data(times)
+	Save.save_data(stats)

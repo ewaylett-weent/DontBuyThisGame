@@ -6,9 +6,9 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	previous_time.clear()
-	previous_time.add_text("Previous Time:" + "\n" + str(Global.times["previous"]).pad_decimals(2))
+	previous_time.add_text("Previous Time:" + "\n" + str(Global.stats["previous"]).pad_decimals(2))
 	total_time.clear()
-	total_time.add_text("Total Time:" + "\n" + str(Global.times["total"]).pad_decimals(2))
+	total_time.add_text("Total Time:" + "\n" + str(Global.stats["total"]).pad_decimals(2))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -21,3 +21,8 @@ func _on_start_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_stats_pressed() -> void:
+	#open stats menu
+	pass # Replace with function body.

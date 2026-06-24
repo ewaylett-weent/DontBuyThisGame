@@ -15,6 +15,11 @@ func _process(delta: float) -> void:
 
 
 func _on_quit_button_pressed() -> void:
-	Global.times["previous"] = time_elapsed
-	Global.times["total"] += time_elapsed
+	Global.stats["number_of_timers"] += 1
+	Global.stats["previous"] = time_elapsed
+	Global.stats["total"] += time_elapsed
+	
+	if (time_elapsed > Global.stats["longest_timer"]):
+		Global.stats["longest_timer"] = time_elapsed
+		
 	get_tree().change_scene_to_file("res://main_menu.tscn")

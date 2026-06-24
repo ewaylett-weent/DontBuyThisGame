@@ -2,7 +2,7 @@ extends Node
 
 const key = "CongratzYouGotTheSaveKey"
 const save_file_name: String = "user://gamedata.dat"
-const default_dictionary: Dictionary = {"total": 0.0,"previous": 0.0}
+const default_dictionary: Dictionary = {"total": 0.0,"previous": 0.0, "number_of_timers": 0, "longest_timer": 0.0}
 
 func save_data(data:Dictionary) -> void:
 	var save_file: FileAccess = FileAccess.open_encrypted_with_pass(save_file_name, FileAccess.WRITE, key)
