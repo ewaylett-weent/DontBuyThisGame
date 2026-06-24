@@ -11,7 +11,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	time_elapsed += delta
 	label.clear()
-	label.add_text(str(time_elapsed).pad_decimals(2))
+	label.add_text(Global.get_formated_time(time_elapsed))
 
 
 func _on_quit_button_pressed() -> void:

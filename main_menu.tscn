@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://dtjbjf7naumkk"]
+[gd_scene load_steps=3 format=3 uid="uid://dtjbjf7naumkk"]
 
 [ext_resource type="Script" uid="uid://sg48kl5abnnw" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="PackedScene" uid="uid://5nfr1rohxrh2" path="res://stats_menu.tscn" id="2_7vrkn"]
 
 [node name="main_menu" type="Control"]
 layout_mode = 3
@@ -116,6 +117,11 @@ text = "Achievements"
 layout_mode = 2
 text = "Stats
 "
+
+[node name="stats_menu" parent="." instance=ExtResource("2_7vrkn")]
+visible = false
+layout_mode = 2
+anchors_preset = 0
 
 [connection signal="pressed" from="VBoxContainer/MarginContainer3/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="VBoxContainer2/quit" to="." method="_on_quit_pressed"]
