@@ -1,6 +1,7 @@
 extends Node
 
-var stats: Dictionary = {"total": 0.0,"previous": 0.0, "number_of_timers": 0, "longest_timer": 0.0}
+const default_dictionary: Dictionary = {"total": 0.0,"previous": 0.0, "number_of_timers": 0, "longest_timer": 0.0}
+var stats: Dictionary = default_dictionary.duplicate()
 
 func _ready() -> void:
 	var statsTemp: Dictionary = Save.load_data()
@@ -31,6 +32,10 @@ func get_formated_time(time: float) -> String:
 		
 	return formatedTime
 
+
+func reset_stats() -> void:
+	stats = default_dictionary.duplicate()
+	pass
 
 func _exit_tree() -> void:
 	Save.save_data(stats)

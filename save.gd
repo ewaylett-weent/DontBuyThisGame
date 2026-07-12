@@ -2,7 +2,6 @@ extends Node
 
 const key = "CongratzYouGotTheSaveKey"
 const save_file_name: String = "user://gamedata.dat"
-const default_dictionary: Dictionary = {"total": 0.0,"previous": 0.0, "number_of_timers": 0, "longest_timer": 0.0}
 
 func save_data(data:Dictionary) -> void:
 	var save_file: FileAccess = FileAccess.open_encrypted_with_pass(save_file_name, FileAccess.WRITE, key)
@@ -21,7 +20,7 @@ func load_data() -> Dictionary:
 		var save_file: FileAccess = FileAccess.open_encrypted_with_pass(save_file_name, FileAccess.READ, key)
 		if save_file == null:
 			push_error("Error Reading File")
-			return default_dictionary
+			return Global.default_dictionary
 		
 		var json = JSON.new()
 		
@@ -32,4 +31,4 @@ func load_data() -> Dictionary:
 			return data
 		else:
 			push_error("Corrupted Data")
-	return default_dictionary
+	return Global.default_dictionary

@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://5nfr1rohxrh2"]
+[gd_scene load_steps=3 format=3 uid="uid://5nfr1rohxrh2"]
 
 [ext_resource type="Script" uid="uid://c6hfxlvujb27l" path="res://stats_menu.gd" id="1_araga"]
+[ext_resource type="PackedScene" uid="uid://bwvxye8qysdsd" path="res://reset_stats_confirmation_menu.tscn" id="2_xpvw4"]
 
 [node name="stats_menu" type="Control"]
 layout_mode = 3
@@ -24,10 +25,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -410.0
-offset_top = -301.5
+offset_left = -419.0
+offset_top = -301.0
 offset_right = 410.0
-offset_bottom = 301.5
+offset_bottom = 302.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.240274, 0.266806, 0.292544, 1)
@@ -42,7 +43,7 @@ anchor_bottom = 0.5
 offset_left = -375.0
 offset_top = -269.0
 offset_right = -310.0
-offset_bottom = -228.0
+offset_bottom = -238.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -95,5 +96,19 @@ fit_content = true
 horizontal_alignment = 2
 vertical_alignment = 1
 
+[node name="reset" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1305.0
+offset_top = 799.0
+offset_right = 1356.0
+offset_bottom = 830.0
+text = "Reset
+"
+
+[node name="reset_confirmation_menu" parent="." instance=ExtResource("2_xpvw4")]
+visible = false
+layout_mode = 1
+
 [connection signal="ready" from="." to="." method="_on_ready"]
 [connection signal="pressed" from="VBoxContainer2/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="reset" to="." method="_on_reset_pressed"]
