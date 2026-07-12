@@ -10,9 +10,22 @@ config_version=5
 
 [application]
 
-config/name="New Game Project"
+config/name="DontBuyThisGame"
+run/main_scene="uid://dtjbjf7naumkk"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*res://Global.gd"
+Save="*res://save.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
 
 [rendering]
 

@@ -1,0 +1,135 @@
+[gd_scene load_steps=4 format=3 uid="uid://dtjbjf7naumkk"]
+
+[ext_resource type="Script" uid="uid://sg48kl5abnnw" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="PackedScene" uid="uid://5nfr1rohxrh2" path="res://stats_menu.tscn" id="2_7vrkn"]
+[ext_resource type="PackedScene" uid="uid://b7dgj0f2ahym8" path="res://time_screen.tscn" id="3_glbon"]
+
+[node name="main_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.244707, 0.268579, 0.270683, 1)
+
+[node name="mainContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -341.0
+offset_top = -210.0
+offset_right = 341.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="mainContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Title" type="RichTextLabel" parent="mainContainer/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 39
+text = "Get Some Time!!!!"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="mainContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="time_screen" parent="mainContainer/MarginContainer2" instance=ExtResource("3_glbon")]
+visible = false
+layout_mode = 2
+
+[node name="Start" type="Button" parent="mainContainer/MarginContainer2"]
+custom_minimum_size = Vector2(225, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 30
+text = "Start"
+
+[node name="MarginContainer4" type="MarginContainer" parent="mainContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Previous" type="RichTextLabel" parent="mainContainer/MarginContainer4"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 25
+text = "Previous Time:
+0.00"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="MarginContainer5" type="MarginContainer" parent="mainContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Total" type="RichTextLabel" parent="mainContainer/MarginContainer5"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 25
+text = "Total Time:
+1.33
+"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="extrasContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 60.0
+offset_right = 244.0
+offset_bottom = 394.0
+
+[node name="quit" type="Button" parent="extrasContainer"]
+layout_mode = 2
+text = "Quit
+"
+
+[node name="options" type="Button" parent="extrasContainer"]
+layout_mode = 2
+text = "Options"
+
+[node name="achievements" type="Button" parent="extrasContainer"]
+layout_mode = 2
+text = "Achievements"
+
+[node name="Button" type="Button" parent="extrasContainer"]
+layout_mode = 2
+text = "Upgrades"
+
+[node name="stats" type="Button" parent="extrasContainer"]
+layout_mode = 2
+text = "Stats
+"
+
+[node name="stats_menu" parent="." instance=ExtResource("2_7vrkn")]
+visible = false
+layout_mode = 2
+anchors_preset = 0
+
+[connection signal="pressed" from="mainContainer/MarginContainer2/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="extrasContainer/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="extrasContainer/stats" to="." method="_on_stats_pressed"]

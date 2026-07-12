@@ -1,0 +1,114 @@
+[gd_scene load_steps=3 format=3 uid="uid://5nfr1rohxrh2"]
+
+[ext_resource type="Script" uid="uid://c6hfxlvujb27l" path="res://stats_menu.gd" id="1_araga"]
+[ext_resource type="PackedScene" uid="uid://bwvxye8qysdsd" path="res://reset_stats_confirmation_menu.tscn" id="2_xpvw4"]
+
+[node name="stats_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_araga")
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.0431373, 0.0431373, 0.0431373, 0.458824)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -419.0
+offset_top = -301.0
+offset_right = 410.0
+offset_bottom = 302.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.240274, 0.266806, 0.292544, 1)
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -375.0
+offset_top = -269.0
+offset_right = -310.0
+offset_bottom = -238.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="quit" type="Button" parent="VBoxContainer2"]
+layout_mode = 2
+text = "Back
+"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -103.0
+offset_right = 170.0
+offset_bottom = 103.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="longestTimerLabel" type="RichTextLabel" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "Longest Timer:"
+fit_content = true
+vertical_alignment = 1
+
+[node name="longestTimerNumber" type="RichTextLabel" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "112323.00"
+fit_content = true
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="numberOfTimersLabel" type="RichTextLabel" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "Total Number of Timers:"
+fit_content = true
+vertical_alignment = 1
+
+[node name="numberOfTimersNumber" type="RichTextLabel" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "11111"
+fit_content = true
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="reset" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1305.0
+offset_top = 799.0
+offset_right = 1356.0
+offset_bottom = 830.0
+text = "Reset
+"
+
+[node name="reset_confirmation_menu" parent="." instance=ExtResource("2_xpvw4")]
+visible = false
+layout_mode = 1
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="pressed" from="VBoxContainer2/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="reset" to="." method="_on_reset_pressed"]
